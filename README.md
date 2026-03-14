@@ -1,73 +1,60 @@
-[//]: # (SPDX-License-Identifier: CC-BY-4.0)
+// SPDX-License-Identifier: CC-BY-4.0
 
-# Hyperledger Fabric Samples
+# Hyperledger Fabric 示例
 
-You can use Fabric samples to get started working with Hyperledger Fabric, explore important Fabric features, and learn how to build applications that can interact with blockchain networks using the Fabric SDKs. To learn more about Hyperledger Fabric, visit the [Fabric documentation](https://hyperledger-fabric.readthedocs.io/en/latest).
+您可以使用 Fabric 示例来开始学习 Hyperledger Fabric，探索重要的 Fabric 功能，并学习如何使用 Fabric SDK 构建与区块链网络交互的应用程序。如需了解更多关于 Hyperledger Fabric 的信息，请访问 [Fabric 文档](https://hyperledger-fabric.readthedocs.io/zh_CN/latest)。
 
-Note that this branch contains samples for the latest Fabric release. For older Fabric versions, refer to the corresponding branches:
+注意：此分支包含最新 Fabric 版本的示例。对于旧版本，请参考对应的分支：
 
 - [release-2.2](https://github.com/hyperledger/fabric-samples/tree/release-2.2)
 - [release-1.4](https://github.com/hyperledger/fabric-samples/tree/release-1.4)
 
-## Getting started with the Fabric samples
+## 开始使用 Fabric 示例
 
-To use the Fabric samples, you need to download the Fabric Docker images and the Fabric CLI tools. First, make sure that you have installed all of the [Fabric prerequisites](https://hyperledger-fabric.readthedocs.io/en/latest/prereqs.html). You can then follow the instructions to [Install the Fabric Samples, Binaries, and Docker Images](https://hyperledger-fabric.readthedocs.io/en/latest/install.html) in the Fabric documentation. In addition to downloading the Fabric images and tool binaries, the Fabric samples will also be cloned to your local machine.
+要使用 Fabric 示例，您需要下载 Fabric Docker 镜像和 Fabric CLI 工具。首先，请确保已安装所有 [Fabric 前置要求](https://hyperledger-fabric.readthedocs.io/zh_CN/latest/prereqs.html)。然后按照文档中的说明 [安装 Fabric 示例、二进制文件和 Docker 镜像](https://hyperledger-fabric.readthedocs.io/zh_CN/latest/install.html) 进行操作。
 
-## Test network
+## 测试网络
 
-The [Fabric test network](test-network) in the samples repository provides a Docker Compose based test network with two
-Organization peers and an ordering service node. You can use it on your local machine to run the samples listed below.
-You can also use it to deploy and test your own Fabric chaincodes and applications. To get started, see
-the [test network tutorial](https://hyperledger-fabric.readthedocs.io/en/latest/test_network.html).
+示例仓库中的 [Fabric 测试网络](test-network) 提供了一个基于 Docker Compose 的测试网络，包含两个组织节点和一个排序服务节点。您可以在本地机器上运行以下示例，也可以使用它来部署和测试您自己的 Fabric 链码和应用程序。详见 [测试网络教程](https://hyperledger-fabric.readthedocs.io/zh_CN/latest/test_network.html)。
 
-The [Kubernetes Test Network](test-network-k8s) sample builds upon the Compose network, constructing a Fabric
-network with peer, orderer, and CA infrastructure nodes running on Kubernetes.  In addition to providing a sample
-Kubernetes guide, the Kube test network can be used as a platform to author and debug _cloud ready_ Fabric Client
-applications on a development or CI workstation.
+[Kubernetes 测试网络](test-network-k8s) 示例基于 Compose 网络构建，在 Kubernetes 上运行 peer、orderer 和 CA 基础架构节点。除了提供示例 Kubernetes 指南外，Kube 测试网络还可作为在开发或 CI 工作站上编写和调试云端就绪 Fabric 客户端应用程序的平台。
 
+## 资产转移示例和教程
 
-## Asset transfer samples and tutorials
+资产转移系列提供了一系列示例智能合约和应用程序，演示如何使用 Hyperledger Fabric 存储和转移资产。
+每个示例及其对应的教程都展示了 Hyperledger Fabric 的不同核心功能。**基础**示例介绍了如何编写智能合约以及如何使用 Fabric SDK 与 Fabric 网络交互。**账本查询**、**私有数据**和**基于状态的背书**示例展示了这些附加功能。最后，**安全转移**示例演示了如何将所有功能结合在一起，在更现实的转移场景中安全地转移资产。
 
-The asset transfer series provides a series of sample smart contracts and applications to demonstrate how to store and transfer assets using Hyperledger Fabric.
-Each sample and associated tutorial in the series demonstrates a different core capability in Hyperledger Fabric. The **Basic** sample provides an introduction on how
-to write smart contracts and how to interact with a Fabric network using the Fabric SDKs. The **Ledger queries**, **Private data**, and **State-based endorsement**
-samples demonstrate these additional capabilities. Finally, the **Secured agreement** sample demonstrates how to bring all the capabilities together to securely
-transfer an asset in a more realistic transfer scenario.
+| **智能合约** | **描述** | **教程** | **智能合约语言** | **应用程序语言** |
+|------------|----------|---------|----------------|----------------|
+| [基础](asset-transfer-basic) | 基础示例智能合约，允许您通过将数据放入账本并检索来创建和转移资产。建议 Fabric 新用户使用。 | [编写您的第一个应用程序](https://hyperledger-fabric.readthedocs.io/zh_CN/latest/write_first_app.html) | Go, JavaScript, TypeScript, Java | Go, TypeScript, Java |
+| [账本查询](asset-transfer-ledger-queries) | 账本查询示例演示了范围查询和使用范围查询的事务更新（适用于 LevelDB 和 CouchDB 状态数据库），以及如何部署索引以支持 JSON 查询（仅适用于 CouchDB 状态数据库）。 | [使用 CouchDB](https://hyperledger-fabric.readthedocs.io/zh_CN/latest/couchdb_tutorial.html) | Go, JavaScript | Java, JavaScript |
+| [私有数据](asset-transfer-private-data) | 本示例演示了私有数据集合的使用，如何通过链码生命周期管理私有数据集合，以及如何使用私有数据哈希来验证账本上的私有数据。还演示了如何使用基于客户端的所有权和访问控制来控制资产更新和转移。 | [使用私有数据](https://hyperledger-fabric.readthedocs.io/zh_CN/latest/private_data_tutorial.html) | Go, TypeScript, Java | TypeScript |
+| [基于状态的背书](asset-transfer-sbe) | 本示例演示了如何覆盖链码级背书策略以在键级（数据/资产级）设置背书策略。 | [使用基于状态的背书](https://github.com/hyperledger/fabric-samples/tree/main/asset-transfer-sbe) | Java, TypeScript | JavaScript |
+| [安全转移](asset-transfer-secured-agreement) | 智能合约使用隐式私有数据集合、基于状态的背书和基于组织的所有权和访问控制来保持数据私有，并在当前所有者和买方同意的情况下安全地转移资产。 | [安全资产转移](https://hyperledger-fabric.readthedocs.io/zh_CN/latest/secured_asset_transfer/secured_private_asset_transfer_tutorial.html) | Go | TypeScript |
+| [事件](asset-transfer-events) | 事件示例演示了智能合约如何发出被与网络交互的应用程序读取的事件。 | [README](asset-transfer-events/README.md) | Go, JavaScript, Java | Go, TypeScript, Java |
+| [基于属性的访问控制](asset-transfer-abac) | 使用简单的资产转移场景演示基于属性和身份的访问控制 | [README](asset-transfer-abac/README.md) | Go | 无 |
 
-|  **Smart Contract** | **Description** | **Tutorial** | **Smart contract languages** | **Application languages** |
-| -----------|------------------------------|----------|---------|---------|
-| [Basic](asset-transfer-basic) | The Basic sample smart contract that allows you to create and transfer an asset by putting data on the ledger and retrieving it. This sample is recommended for new Fabric users. | [Writing your first application](https://hyperledger-fabric.readthedocs.io/en/latest/write_first_app.html) | Go, JavaScript, TypeScript, Java | Go, TypeScript, Java |
-| [Ledger queries](asset-transfer-ledger-queries) | The ledger queries sample demonstrates range queries and transaction updates using range queries (applicable for both LevelDB and CouchDB state databases), and how to deploy an index with your chaincode to support JSON queries (applicable for CouchDB state database only). | [Using CouchDB](https://hyperledger-fabric.readthedocs.io/en/latest/couchdb_tutorial.html) | Go, JavaScript | Java, JavaScript |
-| [Private data](asset-transfer-private-data) | This sample demonstrates the use of private data collections, how to manage private data collections with the chaincode lifecycle, and how the private data hash can be used to verify private data on the ledger. It also demonstrates how to control asset updates and transfers using client-based ownership and access control. | [Using Private Data](https://hyperledger-fabric.readthedocs.io/en/latest/private_data_tutorial.html) | Go, TypeScript, Java | TypeScript |
-| [State-Based Endorsement](asset-transfer-sbe) | This sample demonstrates how to override the chaincode-level endorsement policy to set endorsement policies at the key-level (data/asset level). | [Using State-based endorsement](https://github.com/hyperledger/fabric-samples/tree/main/asset-transfer-sbe) | Java, TypeScript | JavaScript |
-| [Secured agreement](asset-transfer-secured-agreement) | Smart contract that uses implicit private data collections, state-based endorsement, and organization-based ownership and access control to keep data private and securely transfer an asset with the consent of both the current owner and buyer. | [Secured asset transfer](https://hyperledger-fabric.readthedocs.io/en/latest/secured_asset_transfer/secured_private_asset_transfer_tutorial.html)  | Go | TypeScript |
-| [Events](asset-transfer-events) | The events sample demonstrates how smart contracts can emit events that are read by the applications interacting with the network. | [README](asset-transfer-events/README.md)  | Go, JavaScript, Java | Go, TypeScript, Java |
-| [Attribute-based access control](asset-transfer-abac) | Demonstrates the use of attribute and identity based access control using a simple asset transfer scenario | [README](asset-transfer-abac/README.md)  | Go | _None_ |
+## 全栈资产转移指南
 
-## Full stack asset transfer guide
+[全栈资产转移指南](full-stack-asset-transfer-guide#readme) 研讨会演示了如何开发和部署通用的 Hyperledger Fabric 资产转移解决方案。这包括链码开发、客户端应用程序开发和到生产类似环境的部署。
 
-The [full stack asset transfer guide](full-stack-asset-transfer-guide#readme) workshop demonstrates how a generic asset transfer solution for Hyperledger Fabric can be developed and deployed. This covers chaincode development, client application development, and deployment to a production-like environment.
+## 其他示例
 
-## Additional samples
+其他示例展示了各种 Fabric 用例和应用程序模式。
 
-Additional samples demonstrate various Fabric use cases and application patterns.
+| **示例** | **描述** | **文档** |
+|---------|----------|---------|
+| [链下数据](off_chain_data) | 学习如何使用区块事件构建用于报告和分析的链下数据库。 | [基于 Peer 通道的事件服务](https://hyperledger-fabric.readthedocs.io/zh_CN/latest/peer_event_services.html) |
+| [Token SDK](token-sdk) | 围绕 Hyperledger Labs [Token SDK](https://github.com/hyperledger-labs/fabric-token-sdk) 的示例 REST API，支持隐私友好的（零知识证明）UTXO 交易。 | [README](token-sdk/README.md) |
+| [Token ERC-20](token-erc-20) | 智能合约演示如何使用账户模型创建和转移同质化代币。 | [README](token-erc-20/README.md) |
+| [Token UTXO](token-utxo) | 智能合约演示如何使用 UTXO（未花费交易输出）模型创建和转移同质化代币。 | [README](token-utxo/README.md) |
+| [Token ERC-1155](token-erc-1155) | 智能合约演示如何使用账户模型创建和转移多种代币（同质化和非同质化）。 | [README](token-erc-1155/README.md) |
+| [Token ERC-721](token-erc-721) | 智能合约演示如何使用账户模型创建和转移非同质化代币。 | [README](token-erc-721/README.md) |
+| [高吞吐](high-throughput) | 学习如何设计智能合约以避免高容量环境中的交易冲突。 | [README](high-throughput/README.md) |
+| [简单拍卖](auction-simple) | 运行拍卖，竞标在拍卖结束前保持私密，之后用户可以公开竞标。 | [README](auction-simple/README.md) |
+| [荷兰拍](auction-dutch) | 运行拍卖，同类型商品可出售给多个买家。此示例还包括添加审计组织的能力。 | [README](auction-dutch/README.md) |
 
-|  **Sample** | **Description** | **Documentation** |
-| -------------|------------------------------|------------------|
-| [Off chain data](off_chain_data) | Learn how to use block events to build an off-chain database for reporting and analytics. | [Peer channel-based event services](https://hyperledger-fabric.readthedocs.io/en/latest/peer_event_services.html) |
-| [Token SDK](token-sdk) | Sample REST API around the Hyperledger Labs [Token SDK](https://github.com/hyperledger-labs/fabric-token-sdk) for privacy friendly (zero knowledge proof) UTXO transactions. | [README](token-sdk/README.md) |
-| [Token ERC-20](token-erc-20) | Smart contract demonstrating how to create and transfer fungible tokens using an account-based model. | [README](token-erc-20/README.md) |
-| [Token UTXO](token-utxo) | Smart contract demonstrating how to create and transfer fungible tokens using a UTXO (unspent transaction output) model. | [README](token-utxo/README.md) |
-| [Token ERC-1155](token-erc-1155) | Smart contract demonstrating how to create and transfer multiple tokens (both fungible and non-fungible) using an account based model. | [README](token-erc-1155/README.md) |
-| [Token ERC-721](token-erc-721) | Smart contract demonstrating how to create and transfer non-fungible tokens using an account-based model. | [README](token-erc-721/README.md) |
-| [High throughput](high-throughput) | Learn how you can design your smart contract to avoid transaction collisions in high volume environments. | [README](high-throughput/README.md) |
-| [Simple Auction](auction-simple) | Run an auction where bids are kept private until the auction is closed, after which users can reveal their bid. | [README](auction-simple/README.md) |
-| [Dutch Auction](auction-dutch) | Run an auction in which multiple items of the same type can be sold to more than one buyer. This example also includes the ability to add an auditor organization. | [README](auction-dutch/README.md) |
+## 许可证
 
-
-## License <a name="license"></a>
-
-Hyperledger Project source code files are made available under the Apache
-License, Version 2.0 (Apache-2.0), located in the [LICENSE](LICENSE) file.
-Hyperledger Project documentation files are made available under the Creative
-Commons Attribution 4.0 International License (CC-BY-4.0), available at http://creativecommons.org/licenses/by/4.0/.
+Hyperledger Project 源代码文件根据 Apache License, Version 2.0 (Apache-2.0) 提供，详见 [LICENSE](LICENSE) 文件。
+Hyperledger Project 文档文件根据 Creative Commons Attribution 4.0 International License (CC-BY-4.0) 提供，详见 http://creativecommons.org/licenses/by/4.0/。
